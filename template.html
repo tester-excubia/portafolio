@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de maxiusofmaximus</title>
+<meta name="description" content="Portafolio con todos los repositorios públicos de maxiusofmaximus: nombre, descripción, lenguaje y enlace.">
+<style>
+:root{--bg:#0b1020;--card:#141b30;--card2:#1a2340;--tx:#e8ecf8;--mut:#9aa7c7;--acc:#5b8cff;--bd:#243056}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#1b2a5c 0%,var(--bg) 55%) no-repeat,var(--bg);color:var(--tx);min-height:100vh}
+header{padding:56px 20px 24px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 20px;font-size:16px}
+.badge{display:inline-block;background:var(--card2);border:1px solid var(--bd);color:var(--acc);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:24px auto 0;max-width:1100px;padding:0 20px}
+input[type=search]{flex:1 1 260px;min-width:220px;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:12px 16px;border-radius:12px;font-size:15px;outline:none}
+input[type=search]:focus{border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.card h3 a{color:var(--tx);text-decoration:none;word-break:break-word}
+.card h3 a:hover{color:var(--acc)}
+.desc{margin:0;color:var(--mut);font-size:14px;line-height:1.55;flex:1}
+.lang{align-self:flex-start;font-size:12px;font-weight:600;color:#cfe0ff;background:#1d2b52;border:1px solid var(--bd);padding:4px 10px;border-radius:999px}
+.repo{font-size:13px;color:var(--acc);text-decoration:none;font-weight:600}
+.repo:hover{text-decoration:underline}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mut);font-size:13px;line-height:1.6}
+.empty{grid-column:1/-1;color:var(--mut);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portafolio de maxiusofmaximus</h1>
+  <p class="sub">Todos los repositorios públicos de la cuenta, leídos desde la API pública de GitHub.</p>
+  <span class="badge" id="count">__COUNT__ repositorios</span>
+</header>
+<div class="tools">
+  <input type="search" id="q" placeholder="Buscar por nombre, descripción o lenguaje…" aria-label="Buscar repositorios">
+</div>
+<main id="grid">
+__CARDS__
+</main>
+<footer>
+  Datos públicos obtenidos de <a href="https://api.github.com/users/maxiusofmaximus/repos" style="color:var(--acc)">api.github.com/users/maxiusofmaximus/repos</a>.
+  Nombre, descripción, lenguaje y enlace de cada repositorio. Publicado con GitHub Pages.
+</footer>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('#grid .card')],count=document.getElementById('count');
+const total=cards.length;
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let n=0;
+cards.forEach(c=>{const hit=!t||c.textContent.toLowerCase().includes(t);c.style.display=hit?'':'none';if(hit)n++;});
+count.textContent=n===total?total+' repositorios':n+' de '+total+' repositorios';
+let e=document.getElementById('none');
+if(n===0){if(!e){e=document.createElement('p');e.id='none';e.className='empty';e.textContent='Ningún repositorio coincide con la búsqueda.';document.getElementById('grid').appendChild(e);}}else if(e){e.remove();}});
+</script>
+</body>
+</html>
